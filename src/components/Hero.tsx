@@ -26,7 +26,7 @@ const Hero: React.FC = () => {
           )}
         </h1>
         <p className="text-lg md:text-2xl text-text-secondary mb-10 max-w-3xl mx-auto">
-          A Software Engineer specializing in creating modern, responsive web applications with the MERN stack.
+          A Full-Stack Software Engineer building modern, responsive web applications with the MERN stack, and backend and AI-powered products with Django and Python.
         </p>
         <div className="flex justify-center space-x-4">
           <a

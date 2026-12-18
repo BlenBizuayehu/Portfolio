@@ -34,7 +34,7 @@ const About: React.FC = () => {
             I'm a passionate Software Engineer with a strong foundation in full-stack development. My journey in tech began with a curiosity for how things work, which quickly evolved into a love for building elegant and efficient applications.
           </p>
           <p className="mb-4">
-            I specialize in the MERN stack (MongoDB, Express.js, React, Node.js) and thrive on turning complex problems into beautiful, intuitive user experiences. I'm constantly learning and exploring new technologies to enhance my skills and stay at the forefront of web development.
+            I specialize in the MERN stack (MongoDB, Express.js, React, Node.js) and also build with Django and Python on the backend. I thrive on turning complex problems into beautiful, intuitive user experiences. I'm constantly learning and exploring new technologies to enhance my skills and stay at the forefront of web development.
           </p>
         </div>
       </div>
