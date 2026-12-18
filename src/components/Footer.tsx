@@ -18,7 +18,7 @@ const Footer: React.FC = () => {
           <SocialIcon href="https://www.linkedin.com/in/blen-bizuayehu-6b6933296/">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
           </SocialIcon>
-           <SocialIcon href="https://t.me/@blen_2213">
+           <SocialIcon href="https://t.me/blen_2213">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M9.78 18.24c.26 0 .46-.09.61-.26l2.36-2.28 4.72 3.53c.82.52 1.4.24 1.62-.73l3.24-15.2c.28-1.1-.42-1.58-1.18-1.3l-18.42 7.1c-1.08.42-.98 1.02.12 1.3l4.64 1.45 10.9-6.8c.52-.32.98-.14.58.18l-8.8 7.9-1.02 5.06c.46.46 1.02.48 1.48.3z"/></svg>
           </SocialIcon>
         </div>

@@ -19,7 +19,7 @@ const achievementsData: Achievement[] = [
     imageUrl: cert2
   },
   {
-    title: 'Fundamentlas of AI',
+    title: 'Fundamentals of AI',
     issuer: 'Udacity',
     imageUrl: cert3
   }
