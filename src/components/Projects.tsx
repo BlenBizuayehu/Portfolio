@@ -39,7 +39,7 @@ const projectsData: Project[] = [
     description: 'A student registration platform for course booking, with a public registration frontend, an admin dashboard and a REST backend.',
     tags: ['React', 'Node.js', 'JavaScript', 'Vercel'],
     imageUrl: project1,
-    liveUrl: 'https://qemer-registration-frontend-mquefed79-blen-bizuayehus-projects.vercel.app/',
+    liveUrl: 'https://qemer-registration-frontend.vercel.app/',
     githubUrl: 'https://github.com/BlenBizuayehu/qemer_registration_frontend',
   },
   {
