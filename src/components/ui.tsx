@@ -126,7 +126,7 @@ export const Portrait: React.FC<{ className?: string; size?: 'lg' | 'md' }> = ({
     <div className="absolute -inset-3 rounded-[2rem] border border-ink-line" aria-hidden="true" />
     <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] bg-gradient-to-br from-ink-3 via-ink-2 to-ink">
       {PROFILE_PHOTO ? (
-        <img src={PROFILE_PHOTO} alt={`Portrait of ${PROFILE.name}`} className="h-full w-full object-cover grayscale-[15%] contrast-[1.05]" />
+        <img src={PROFILE_PHOTO} alt={`Portrait of ${PROFILE.name}`} className="h-full w-full object-cover object-top" />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center" role="img" aria-label={`${PROFILE.name} monogram`}>
           <span className={`font-display italic text-bone/90 ${size === 'lg' ? 'text-[7rem] sm:text-[9rem]' : 'text-8xl'}`}>{PROFILE.initials}</span>

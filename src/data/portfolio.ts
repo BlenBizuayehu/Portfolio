@@ -4,10 +4,10 @@ import inventoryDashboard from '../assets/work/inventory-dashboard.jpg';
 import elysianSite from '../assets/work/elysian-site.jpg';
 import neuralTerminal from '../assets/work/neural-terminal.jpg';
 import adadiSite from '../assets/work/adadihealth-site.jpg';
+import profilePhoto from '../assets/profile.jpg';
 
-// Set this to an imported image (e.g. `import photo from '../assets/profile.jpg'`) once the
-// photograph is ready. While it is null, the hero and about section show a monogram frame.
-export const PROFILE_PHOTO: string | null = null;
+// The profile photograph. Set to null to fall back to the monogram frame.
+export const PROFILE_PHOTO: string | null = profilePhoto;
 
 export const PROFILE = {
   name: 'Blen Bizuayehu',
@@ -163,11 +163,10 @@ export interface SmallProject {
 
 export const MORE_PROJECTS: SmallProject[] = [
   {
-    title: 'Song Management App',
-    description: 'MERN song library with search, genre filters and a statistics dashboard; Redux Toolkit and Redux-Saga.',
-    stack: ['React', 'Redux', 'Node.js', 'MongoDB'],
-    liveUrl: 'https://songproject-pink.vercel.app/',
-    githubUrl: 'https://github.com/BlenBizuayehu/SongProjectAddisSoftware',
+    title: 'SafeView',
+    description: 'Capstone team project: real-time AI content moderation that blurs restricted video, as a Chrome extension and an Android app sharing one local FastAPI + PyTorch backend.',
+    stack: ['Python', 'FastAPI', 'PyTorch', 'TypeScript', 'Flutter'],
+    githubUrl: 'https://github.com/BlenBizuayehu/SafeView',
   },
   {
     title: 'Qemer Student Registration',
@@ -175,12 +174,6 @@ export const MORE_PROJECTS: SmallProject[] = [
     stack: ['React', 'Node.js', 'JavaScript'],
     liveUrl: 'https://qemer-registration-frontend.vercel.app/',
     githubUrl: 'https://github.com/BlenBizuayehu/qemer_registration_frontend',
-  },
-  {
-    title: 'GuestHouse Management',
-    description: 'NestJS API with JWT authentication and role-based access, bookings, guests and a dashboard.',
-    stack: ['TypeScript', 'NestJS', 'React', 'JWT'],
-    githubUrl: 'https://github.com/BlenBizuayehu/GuestHouse-Management',
   },
 ];
 

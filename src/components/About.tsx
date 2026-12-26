@@ -6,16 +6,25 @@ import { PROFILE } from '../data/portfolio';
 import { Portrait, Reveal, SectionHeading } from './ui';
 
 const CERTIFICATES = [
-  { title: 'MERN Stack Development', issuer: 'Qemer Software Technologies PLC', src: cert2 },
+  { title: 'MERN Stack Development', issuer: 'Qemer Software Technologies', src: cert2 },
   { title: 'Fundamentals of AI', issuer: 'Udacity', src: cert3 },
   { title: 'Introduction to Coding', issuer: 'SheCodes', src: cert1 },
 ];
 
-const PRINCIPLES = [
-  ['Enforce it on the server', 'Permissions, demo limits and validation live in the backend. Hiding a button is not security.'],
-  ['Make the data agree', 'Stock, money and records should add up everywhere they appear, so every write goes through one path.'],
-  ['Design for the person using it', 'Clear hierarchy, honest states and layouts that are designed for phones, not squeezed onto them.'],
+const EDUCATION = [
+  { value: '3.93', label: 'CGPA' },
+  { value: '#1', label: 'Highest scorer' },
+  { value: '2018', label: 'Graduated (E.C.)' },
 ];
+
+const HOBBIES = [
+  { title: 'Music', line: 'Always something playing while I code.', glyph: '♪' },
+  { title: 'Dancing', line: 'My favourite way to reset after a long debug.', glyph: '✦' },
+  { title: 'Reading', line: 'A book on the go, usually more than one.', glyph: '❡' },
+  { title: 'Movies', line: 'A certified movie fanatic. Ask me for a recommendation.', glyph: '▶' },
+];
+
+const PRINCIPLES = ['Enforce it on the server', 'Make the data agree', 'Design for the person using it'];
 
 const About: React.FC = () => {
   const [open, setOpen] = useState<number | null>(null);
@@ -31,52 +40,72 @@ const About: React.FC = () => {
   return (
     <section id="about" className="relative border-t border-ink-line py-24 md:py-36">
       <div className="page">
-        <SectionHeading number="04" label="About" title={<>The person<br /><span className="italic text-bone-2">behind the code.</span></>} />
+        <SectionHeading number="04" label="About" title={<>Hi, I’m Blen.<br /><span className="italic text-bone-2">Nice to meet you.</span></>} />
 
-        <div className="grid gap-14 lg:grid-cols-12">
-          <Reveal className="mx-auto w-full max-w-sm lg:col-span-4 lg:mx-0">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="mx-auto w-full max-w-sm lg:col-span-5 lg:mx-0 lg:max-w-none">
             <Portrait size="md" />
-          </Reveal>
-
-          <Reveal delay={120} className="lg:col-span-8">
-            <p className="font-display text-3xl leading-snug text-bone sm:text-4xl">
-              I’m {PROFILE.name.split(' ')[0]}, a full-stack developer who likes the whole journey: the interface someone touches, the API behind it and the data underneath.
+            <p className="mt-6 flex items-center justify-between font-mono text-[11px] text-bone-3">
+              <span>{PROFILE.name}</span><span>{PROFILE.role}</span>
             </p>
-            <div className="mt-8 grid gap-6 text-[15px] leading-relaxed text-bone-2 md:grid-cols-2">
-              <p>
-                I build with React on the front end and Node.js, Express and Django on the back end, with MongoDB and PostgreSQL for data. Most of my recent work has been on systems people run their day on: inventory and sales, hotel operations and healthcare.
-              </p>
-              <p>
-                At Adadiko I work in a team on AdadiHealth, a healthcare platform, where I’ve focused on roles and permissions, nursing workflows and tests. On my own projects I take things end to end, from the first screen to deployment and production fixes.
-              </p>
-            </div>
-
-            <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-ink-line bg-ink-line md:grid-cols-3">
-              {PRINCIPLES.map(([t, d], i) => (
-                <li key={t} className="bg-ink p-6">
-                  <span className="font-mono text-[11px] text-signal">0{i + 1}</span>
-                  <h3 className="mt-3 text-[15px] font-medium text-bone">{t}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-bone-3">{d}</p>
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="eyebrow mt-14">Learning &amp; certificates</h3>
-            <ul className="mt-5 divide-y divide-ink-line border-y border-ink-line">
-              {CERTIFICATES.map((c, i) => (
-                <li key={c.title}>
-                  <button type="button" onClick={() => setOpen(i)} className="group flex w-full items-center gap-5 py-4 text-left">
-                    <img src={c.src} alt="" loading="lazy" className="h-12 w-16 rounded-md object-cover opacity-70 transition group-hover:opacity-100" />
-                    <span className="flex-1">
-                      <span className="block text-[15px] text-bone">{c.title}</span>
-                      <span className="block text-sm text-bone-3">{c.issuer}</span>
-                    </span>
-                    <span className="font-mono text-[11px] text-bone-3 transition group-hover:text-signal">View</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
           </Reveal>
+
+          <div className="lg:col-span-7">
+            <Reveal delay={100}>
+              <p className="font-display text-3xl leading-snug text-bone sm:text-[2.6rem] sm:leading-[1.15]">
+                I build the whole thing: the screen you tap, the API behind it and the data underneath.
+              </p>
+              <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-bone-2">
+                Right now I’m building healthcare software with the team at Adadiko, and shipping my own projects end to end.
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="How I work">
+                {PRINCIPLES.map((p) => <li key={p} className="chip">{p}</li>)}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={180} className="mt-12">
+              <h3 className="eyebrow mb-4">Education</h3>
+              <div className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-ink-line bg-ink-line">
+                {EDUCATION.map((e) => (
+                  <div key={e.label} className="group bg-ink p-5 transition-colors hover:bg-ink-2 sm:p-7">
+                    <p className="font-display text-4xl text-bone transition-colors group-hover:text-signal sm:text-6xl">{e.value}</p>
+                    <p className="mt-2 text-xs text-bone-3 sm:text-sm">{e.label}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-sm text-bone-3">Software Engineering, Bahir Dar University. Recent graduate and the highest scorer, with a 3.93 CGPA.</p>
+            </Reveal>
+
+            <Reveal delay={240} className="mt-12">
+              <h3 className="eyebrow mb-4">Off the clock</h3>
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {HOBBIES.map((h) => (
+                  <li key={h.title} tabIndex={0} className="group relative overflow-hidden rounded-2xl border border-ink-line p-5 outline-none transition duration-500 hover:-translate-y-1 hover:border-signal/60 focus-visible:border-signal">
+                    <span className="block font-display text-4xl text-bone-3 transition duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:text-signal group-focus-visible:text-signal" aria-hidden="true">{h.glyph}</span>
+                    <span className="mt-6 block text-[15px] font-medium text-bone">{h.title}</span>
+                    <span className="mt-1 block text-xs leading-relaxed text-bone-3">{h.line}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={300} className="mt-12">
+              <h3 className="eyebrow mb-4">Certificates</h3>
+              <ul className="grid grid-cols-3 gap-3">
+                {CERTIFICATES.map((c, i) => (
+                  <li key={c.title}>
+                    <button type="button" onClick={() => setOpen(i)} className="group block w-full text-left" aria-label={`View certificate: ${c.title}, ${c.issuer}`}>
+                      <span className="block overflow-hidden rounded-xl border border-ink-line">
+                        <img src={c.src} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover opacity-70 transition duration-500 group-hover:scale-105 group-hover:opacity-100" />
+                      </span>
+                      <span className="mt-2 block text-[13px] leading-snug text-bone">{c.title}</span>
+                      <span className="block text-xs text-bone-3">{c.issuer}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
         </div>
       </div>
 
