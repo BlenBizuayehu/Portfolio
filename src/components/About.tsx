@@ -1,16 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
-import cert1 from '../assets/certificates/cert1.jpg';
-import cert2 from '../assets/certificates/cert2.jpg';
-import cert3 from '../assets/certificates/cert3.png';
+import React from 'react';
 import { PROFILE } from '../data/portfolio';
 import { Portrait, Reveal, SectionHeading } from './ui';
 import { CountUp, spotlight } from './motion';
-
-const CERTIFICATES = [
-  { title: 'MERN Stack Development', issuer: 'Qemer Software Technologies', src: cert2 },
-  { title: 'Fundamentals of AI', issuer: 'Udacity', src: cert3 },
-  { title: 'Introduction to Coding', issuer: 'SheCodes', src: cert1 },
-];
 
 const EDUCATION = [
   { value: 3.93, decimals: 2, prefix: '', label: 'CGPA' },
@@ -28,16 +19,6 @@ const HOBBIES = [
 const CARES = ['Security that lives on the server', 'Numbers that always add up', 'Screens that feel easy'];
 
 const About: React.FC = () => {
-  const [open, setOpen] = useState<number | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const d = dialog.current;
-    if (!d) return;
-    if (open !== null && !d.open) d.showModal();
-    if (open === null && d.open) d.close();
-  }, [open]);
-
   return (
     <section id="about" className="relative border-t border-ink-line py-24 md:py-36">
       <div className="page">
@@ -91,42 +72,10 @@ const About: React.FC = () => {
               </ul>
             </Reveal>
 
-            <Reveal delay={300} className="mt-12">
-              <h3 className="eyebrow mb-4">Certificates</h3>
-              <ul className="grid grid-cols-3 gap-3">
-                {CERTIFICATES.map((c, i) => (
-                  <li key={c.title}>
-                    <button type="button" onClick={() => setOpen(i)} className="group block w-full text-left" aria-label={`View certificate: ${c.title}, ${c.issuer}`}>
-                      <span className="block overflow-hidden rounded-xl border border-ink-line">
-                        <img src={c.src} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover opacity-70 transition duration-500 group-hover:scale-105 group-hover:opacity-100" />
-                      </span>
-                      <span className="mt-2 block text-[13px] leading-snug text-bone">{c.title}</span>
-                      <span className="block text-xs text-bone-3">{c.issuer}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
           </div>
         </div>
       </div>
 
-      <dialog
-        ref={dialog}
-        onClose={() => setOpen(null)}
-        onClick={(e) => { if (e.target === dialog.current) setOpen(null); }}
-        className="max-h-[90vh] w-[min(92vw,900px)] rounded-2xl border border-ink-line bg-ink-2 p-0 text-bone backdrop:bg-black/80 backdrop:backdrop-blur-sm"
-      >
-        {open !== null && (
-          <div>
-            <div className="flex items-center justify-between border-b border-ink-line px-5 py-3">
-              <p className="text-sm">{CERTIFICATES[open].title} · <span className="text-bone-3">{CERTIFICATES[open].issuer}</span></p>
-              <button type="button" onClick={() => setOpen(null)} className="rounded-full px-3 py-1 text-sm text-bone-2 hover:text-bone" aria-label="Close certificate">Close</button>
-            </div>
-            <img src={CERTIFICATES[open].src} alt={`${CERTIFICATES[open].title} certificate`} className="max-h-[78vh] w-full object-contain" />
-          </div>
-        )}
-      </dialog>
     </section>
   );
 };
