@@ -166,7 +166,7 @@ export interface SmallProject {
 export const MORE_PROJECTS: SmallProject[] = [
   {
     title: 'SafeView',
-    description: 'Capstone team project: real-time AI content moderation that blurs restricted video, as a Chrome extension and an Android app sharing one local FastAPI + PyTorch backend.',
+    description: 'My final-year graduation project. It watches videos as they play and blurs them the moment explicit content appears, in Chrome and on Android, using an AI model that runs locally so nothing leaves the device.',
     stack: ['Python', 'FastAPI', 'PyTorch', 'TypeScript', 'Flutter'],
     githubUrl: 'https://github.com/BlenBizuayehu/SafeView',
   },
