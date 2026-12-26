@@ -13,7 +13,7 @@ const CERTIFICATES = [
 
 const EDUCATION = [
   { value: '3.93', label: 'CGPA' },
-  { value: '#1', label: 'Highest scorer' },
+  { value: '#1', label: 'Female scorer in my department' },
   { value: '2018', label: 'Graduated (E.C.)' },
 ];
 
@@ -24,7 +24,7 @@ const HOBBIES = [
   { title: 'Movies', line: 'A certified movie fanatic. Ask me for a recommendation.', glyph: '▶' },
 ];
 
-const PRINCIPLES = ['Enforce it on the server', 'Make the data agree', 'Design for the person using it'];
+const CARES = ['Security that lives on the server', 'Numbers that always add up', 'Screens that feel easy'];
 
 const About: React.FC = () => {
   const [open, setOpen] = useState<number | null>(null);
@@ -53,13 +53,14 @@ const About: React.FC = () => {
           <div className="lg:col-span-7">
             <Reveal delay={100}>
               <p className="font-display text-3xl leading-snug text-bone sm:text-[2.6rem] sm:leading-[1.15]">
-                I build the whole thing: the screen you tap, the API behind it and the data underneath.
+                I love building things people actually use, and making sure they hold up when they do.
               </p>
               <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-bone-2">
-                Right now I’m building healthcare software with the team at Adadiko, and shipping my own projects end to end.
+                By day I’m on the team at Adadiko building healthcare software. The rest of the time I’m usually shipping one of my own projects, from the first screen to the last deploy, with music playing and a movie lined up for later.
               </p>
-              <ul className="mt-6 flex flex-wrap gap-2" aria-label="How I work">
-                {PRINCIPLES.map((p) => <li key={p} className="chip">{p}</li>)}
+              <p className="eyebrow mt-8 mb-3">Things I care about</p>
+              <ul className="flex flex-wrap gap-2">
+                {CARES.map((c) => <li key={c} className="chip">{c}</li>)}
               </ul>
             </Reveal>
 
@@ -73,7 +74,7 @@ const About: React.FC = () => {
                   </div>
                 ))}
               </div>
-              <p className="mt-3 text-sm text-bone-3">Software Engineering, Bahir Dar University. Recent graduate and the highest scorer, with a 3.93 CGPA.</p>
+              <p className="mt-3 text-sm text-bone-3">Software Engineering at Bahir Dar University. I graduated in 2018 E.C. as the top-scoring female student in my department.</p>
             </Reveal>
 
             <Reveal delay={240} className="mt-12">
