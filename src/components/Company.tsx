@@ -35,9 +35,12 @@ const Company: React.FC = () => (
             <h4 className="eyebrow mt-9 !text-paper-ink">What I worked on</h4>
             <ol className="mt-4 space-y-0 border-t border-paper-ink/15">
               {p.contribution.map((c, i) => (
-                <li key={c} className="flex gap-4 border-b border-paper-ink/15 py-3.5 text-[14px] leading-snug">
-                  <span className="font-mono text-[11px] text-paper-mute">{String(i + 1).padStart(2, '0')}</span>
-                  {c}
+                <li key={c.title} className="group flex gap-4 border-b border-paper-ink/15 py-3.5 text-[14px] leading-snug transition-colors hover:bg-paper-2/60">
+                  <span className="pt-0.5 font-mono text-[11px] text-paper-mute">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span className="font-medium text-paper-ink">{c.title}</span>
+                    <span className="text-paper-mute"> · {c.detail}</span>
+                  </span>
                 </li>
               ))}
             </ol>

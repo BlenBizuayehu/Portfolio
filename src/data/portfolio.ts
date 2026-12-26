@@ -126,7 +126,7 @@ export interface CompanyProject {
   company: string;
   kind: string;
   description: string;
-  contribution: string[];
+  contribution: { title: string; detail: string }[];
   stack: string[];
   shot: Shot;
   liveUrl: string;
@@ -140,12 +140,14 @@ export const COMPANY_PROJECTS: CompanyProject[] = [
     description:
       'A connected-care platform for Ethiopia: patients find care and book visits, and facilities manage patients, clinical records, nursing, staff and payments. I work on it as a developer in the company’s engineering team.',
     contribution: [
-      'Moved clinical, finance and facility authorization to a capability-based, facility-scoped role system',
-      'Built nursing responsibility, shift scheduling and handover workflows',
-      'Restricted medical-record and prescription access to the right roles',
-      'Staff creation with facility role assignment',
-      'Recovered and repaired database migration history safely',
-      'Backend tests in Django and frontend tests with Vitest and React Testing Library',
+      { title: 'Access control', detail: 'Role-based, facility-scoped permissions across clinical, finance and admin.' },
+      { title: 'Facilities & staff', detail: 'Staff onboarding, role assignment and facility administration.' },
+      { title: 'Patient care', detail: 'Records, appointments, prescriptions and clinical notes.' },
+      { title: 'Nursing & wards', detail: 'Patient allocation, nurse shifts, ward management and handovers.' },
+      { title: 'Lab & pharmacy', detail: 'Lab orders and pharmacy workflows.' },
+      { title: 'Finance', detail: 'Billing, payments and financial data integrity.' },
+      { title: 'Platform features', detail: 'Notifications, messaging, multilingual support and wellness content.' },
+      { title: 'Stability', detail: 'Migration recovery, frontend–backend integration and testing.' },
     ],
     stack: ['Django', 'Django REST Framework', 'Python', 'PostgreSQL', 'JWT', 'React', 'TypeScript', 'Vitest'],
     shot: { label: 'Public website', src: adadiSite, url: 'adadihealth.adadiko.com' },
