@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PROJECT_NAMES, SKILL_GROUPS } from '../data/portfolio';
 import { Reveal, SectionHeading } from './ui';
+import { spotlight } from './motion';
 
 const FILTERS = ['all', 'inventory', 'elysian', 'neural', 'adadi'] as const;
 
@@ -41,7 +42,7 @@ const Skills: React.FC = () => {
           {SKILL_GROUPS.map((g, gi) => {
             const hoveredSkill = g.skills.find((s) => s.name === hovered);
             return (
-              <Reveal key={g.title} delay={gi * 70} className="flex min-h-[260px] flex-col bg-ink p-7 transition-colors hover:bg-ink-2">
+              <Reveal key={g.title} delay={gi * 70} onPointerMove={spotlight} className="spotlight flex min-h-[260px] flex-col bg-ink p-7 transition-colors hover:bg-ink-2">
                 <div className="flex items-baseline justify-between">
                   <h3 className="font-display text-3xl text-bone">{g.title}</h3>
                   <span className="font-mono text-[11px] text-bone-3">{String(gi + 1).padStart(2, '0')}</span>

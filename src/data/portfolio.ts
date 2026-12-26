@@ -147,7 +147,6 @@ export const COMPANY_PROJECTS: CompanyProject[] = [
       { title: 'Staff & facilities', detail: 'Staff onboarding with facility role assignment and administration.' },
       { title: 'Lab, pharmacy & finance', detail: 'Lab orders, pharmacy workflows, billing and payment integrity.' },
       { title: 'Platform features', detail: 'Notifications, messaging, multilingual support and wellness content.' },
-      { title: 'Reliability', detail: 'Recovered the database migration history and added Django, Vitest and React Testing Library tests.' },
     ],
     stack: ['Django', 'Django REST Framework', 'Python', 'PostgreSQL', 'JWT', 'React', 'TypeScript', 'Vitest'],
     shot: { label: 'Public website', src: adadiSite, url: 'adadihealth.adadiko.com' },

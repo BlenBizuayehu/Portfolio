@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { PERSONAL_PROJECTS, COMPANY_PROJECTS, PROFILE } from '../data/portfolio';
 import { ArrowRight, Portrait } from './ui';
+import { CountUp, Magnetic } from './motion';
 
 const HEADLINE: { text: string; italic?: boolean }[][] = [
   [{ text: 'I' }, { text: 'build' }, { text: 'software' }],
@@ -67,21 +68,23 @@ const Hero: React.FC = () => {
           </p>
 
           <div className="fade-in mt-10 flex flex-wrap items-center gap-3" style={{ animationDelay: '850ms' }}>
-            <a href="#work" className="btn-primary group">
-              See the work <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-            </a>
+            <Magnetic>
+              <a href="#work" className="btn-primary group">
+                See the work <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              </a>
+            </Magnetic>
             <a href="#contact" className="btn-ghost">Get in touch</a>
           </div>
 
           <dl className="fade-in mt-14 grid max-w-lg grid-cols-3 border-t border-ink-line pt-6" style={{ animationDelay: '1000ms' }}>
-            {[
-              [String(PERSONAL_PROJECTS.length), 'featured projects'],
-              [String(PERSONAL_PROJECTS.filter((p) => p.liveUrl).length), 'live, try-it-now apps'],
-              [String(COMPANY_PROJECTS.length), 'company platform'],
-            ].map(([n, l]) => (
+            {([
+              [PERSONAL_PROJECTS.length, 'featured projects'],
+              [PERSONAL_PROJECTS.filter((p) => p.liveUrl).length, 'live, try-it-now apps'],
+              [COMPANY_PROJECTS.length, 'company platform'],
+            ] as const).map(([n, l]) => (
               <div key={l} className="flex flex-col-reverse">
                 <dt className="mt-1 text-xs text-bone-3">{l}</dt>
-                <dd className="font-display text-4xl text-bone">{n}</dd>
+                <dd className="font-display text-4xl text-bone"><CountUp value={n} duration={1100} /></dd>
               </div>
             ))}
           </dl>

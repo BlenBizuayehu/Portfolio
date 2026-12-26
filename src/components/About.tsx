@@ -4,6 +4,7 @@ import cert2 from '../assets/certificates/cert2.jpg';
 import cert3 from '../assets/certificates/cert3.png';
 import { PROFILE } from '../data/portfolio';
 import { Portrait, Reveal, SectionHeading } from './ui';
+import { CountUp, spotlight } from './motion';
 
 const CERTIFICATES = [
   { title: 'MERN Stack Development', issuer: 'Qemer Software Technologies', src: cert2 },
@@ -12,9 +13,9 @@ const CERTIFICATES = [
 ];
 
 const EDUCATION = [
-  { value: '3.93', label: 'CGPA' },
-  { value: '#1', label: 'Female scorer in my department' },
-  { value: '2018', label: 'Graduated (E.C.)' },
+  { value: 3.93, decimals: 2, prefix: '', label: 'CGPA' },
+  { value: 1, decimals: 0, prefix: '#', label: 'Female scorer in my department' },
+  { value: 2018, from: 2010, decimals: 0, prefix: '', label: 'Graduated (E.C.)' },
 ];
 
 const HOBBIES = [
@@ -69,7 +70,7 @@ const About: React.FC = () => {
               <div className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-ink-line bg-ink-line">
                 {EDUCATION.map((e) => (
                   <div key={e.label} className="group bg-ink p-5 transition-colors hover:bg-ink-2 sm:p-7">
-                    <p className="font-display text-4xl text-bone transition-colors group-hover:text-signal sm:text-6xl">{e.value}</p>
+                    <p className="font-display text-4xl text-bone transition-colors group-hover:text-signal sm:text-6xl"><CountUp value={e.value} from={'from' in e ? e.from : 0} decimals={e.decimals} prefix={e.prefix} duration={1300} /></p>
                     <p className="mt-2 text-xs text-bone-3 sm:text-sm">{e.label}</p>
                   </div>
                 ))}
@@ -81,7 +82,7 @@ const About: React.FC = () => {
               <h3 className="eyebrow mb-4">Off the clock</h3>
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {HOBBIES.map((h) => (
-                  <li key={h.title} tabIndex={0} className="group relative overflow-hidden rounded-2xl border border-ink-line p-5 outline-none transition duration-500 hover:-translate-y-1 hover:border-signal/60 focus-visible:border-signal">
+                  <li key={h.title} tabIndex={0} onPointerMove={spotlight} className="spotlight group relative overflow-hidden rounded-2xl border border-ink-line p-5 outline-none transition duration-500 hover:-translate-y-1 hover:border-signal/60 focus-visible:border-signal">
                     <span className="block font-display text-4xl text-bone-3 transition duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:text-signal group-focus-visible:text-signal" aria-hidden="true">{h.glyph}</span>
                     <span className="mt-6 block text-[15px] font-medium text-bone">{h.title}</span>
                     <span className="mt-1 block text-xs leading-relaxed text-bone-3">{h.line}</span>

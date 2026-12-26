@@ -1,6 +1,7 @@
 import React from 'react';
 import { PERSONAL_PROJECTS, MORE_PROJECTS, PROFILE, type Project } from '../data/portfolio';
 import { ArrowUpRight, BrowserFrame, GithubIcon, Reveal, SectionHeading } from './ui';
+import { Magnetic } from './motion';
 
 const ProjectShowcase: React.FC<{ project: Project; flip: boolean }> = ({ project, flip }) => (
   <article id={project.id} className="scroll-mt-24 border-t border-ink-line py-16 md:py-24">
@@ -34,9 +35,11 @@ const ProjectShowcase: React.FC<{ project: Project; flip: boolean }> = ({ projec
 
         <div className="mt-9 flex flex-wrap gap-3">
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary group">
-              Live website <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
+            <Magnetic>
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary group">
+                Live website <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </Magnetic>
           )}
           {project.githubUrl && (
             <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">

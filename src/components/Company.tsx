@@ -1,6 +1,7 @@
 import React from 'react';
 import { COMPANY_PROJECTS } from '../data/portfolio';
 import { ArrowUpRight, BrowserFrame, Reveal, SectionHeading } from './ui';
+import { Magnetic } from './motion';
 
 // Company work sits on a light "paper" surface so it reads as a different kind of work.
 const Company: React.FC = () => (
@@ -33,15 +34,17 @@ const Company: React.FC = () => (
             <p className="mt-5 text-[15px] leading-relaxed text-paper-mute">{p.description}</p>
 
             <h4 className="eyebrow mt-9 !text-paper-ink">What I worked on</h4>
-            <ol className="mt-4 space-y-0 border-t border-paper-ink/15">
+            <ol className="relative isolate mt-4 space-y-0 border-t border-paper-ink/15">
               {p.contribution.map((c, i) => (
-                <li key={c.title} className="group flex gap-4 border-b border-paper-ink/15 py-3.5 text-[14px] leading-snug transition-colors hover:bg-paper-2/60">
-                  <span className="pt-0.5 font-mono text-[11px] text-paper-mute">{String(i + 1).padStart(2, '0')}</span>
-                  <span>
+                <Reveal as="li" key={c.title} delay={i * 70} className="group relative flex gap-4 overflow-hidden border-b border-paper-ink/15 py-3.5 pl-3 text-[14px] leading-snug">
+                  <span className="absolute inset-y-0 left-0 w-[3px] origin-bottom scale-y-0 bg-[#e8892f] transition-transform duration-500 group-hover:scale-y-100" aria-hidden="true" />
+                  <span className="absolute inset-0 -z-10 origin-left scale-x-0 bg-paper-2/70 transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
+                  <span className="pt-0.5 font-mono text-[11px] text-paper-mute transition-colors group-hover:text-[#c4691a]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="transition-transform duration-500 group-hover:translate-x-1">
                     <span className="font-medium text-paper-ink">{c.title}</span>
                     <span className="text-paper-mute"> · {c.detail}</span>
                   </span>
-                </li>
+                </Reveal>
               ))}
             </ol>
 
@@ -52,9 +55,11 @@ const Company: React.FC = () => (
             </ul>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-ink group">
-                Live website <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
+              <Magnetic>
+                <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-ink group">
+                  Live website <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </Magnetic>
               <span className="text-xs text-paper-mute">Source code is private to the company.</span>
             </div>
           </Reveal>

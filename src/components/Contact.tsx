@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FORMSPREE_ENDPOINT } from '../config';
 import { PROFILE } from '../data/portfolio';
 import { ArrowUpRight, GithubIcon, LinkedinIcon, Reveal, TelegramIcon } from './ui';
+import { Magnetic } from './motion';
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -50,7 +51,7 @@ const Contact: React.FC = () => {
       <div className="page relative">
         <Reveal>
           <p className="eyebrow mb-6"><span className="text-signal">05</span><span className="mx-3 opacity-40">/</span>Contact</p>
-          <h2 className="font-display text-[3.2rem] leading-[0.95] tracking-[-0.02em] text-bone sm:text-7xl md:text-8xl lg:text-[9rem]">
+          <h2 className="wipe font-display text-[3.2rem] leading-[0.95] tracking-[-0.02em] text-bone sm:text-7xl md:text-8xl lg:text-[9rem]">
             Let’s build<br /><span className="italic text-signal">something good.</span>
           </h2>
         </Reveal>
@@ -98,9 +99,11 @@ const Contact: React.FC = () => {
                   {status === 'success' && <span className="text-signal">Thanks, your message is on its way. I’ll get back to you soon.</span>}
                   {status === 'error' && <span className="text-[#ff8a7a]">Something went wrong. Please try again or reach me on LinkedIn.</span>}
                 </p>
-                <button type="submit" disabled={busy} className="btn-primary disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0">
-                  {busy ? 'Sending…' : 'Send message'} {!busy && <ArrowUpRight className="h-4 w-4" />}
-                </button>
+                <Magnetic strength={0.2}>
+                  <button type="submit" disabled={busy} className="btn-primary disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0">
+                    {busy ? 'Sending…' : 'Send message'} {!busy && <ArrowUpRight className="h-4 w-4" />}
+                  </button>
+                </Magnetic>
               </div>
             </form>
           </Reveal>

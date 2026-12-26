@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PROFILE, PROFILE_PHOTO, type Shot } from '../data/portfolio';
+import { Tilt, useParallax } from './motion';
 
 // Fades content up the first time it scrolls into view.
-export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; className?: string; as?: 'div' | 'li' | 'article' }> = ({
-  children, delay = 0, className = '', as: Tag = 'div',
+export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; className?: string; as?: 'div' | 'li' | 'article'; onPointerMove?: React.PointerEventHandler<HTMLElement> }> = ({
+  children, delay = 0, className = '', as: Tag = 'div', onPointerMove,
 }) => {
   const ref = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
@@ -21,6 +22,7 @@ export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; class
       ref={ref as React.Ref<never>}
       className={`reveal ${inView ? 'is-in' : ''} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
+      onPointerMove={onPointerMove}
     >
       {children}
     </Tag>
@@ -36,7 +38,7 @@ export const SectionHeading: React.FC<{ number: string; label: string; title: Re
         <span className={tone === 'light' ? 'text-paper-ink' : 'text-signal'}>{number}</span>
         <span className="mx-3 opacity-40">/</span>{label}
       </p>
-      <h2 className={`font-display text-[2.6rem] leading-[1.02] tracking-[-0.01em] sm:text-6xl md:text-7xl ${tone === 'light' ? 'text-paper-ink' : 'text-bone'}`}>
+      <h2 className={`wipe font-display text-[2.6rem] leading-[1.02] tracking-[-0.01em] sm:text-6xl md:text-7xl ${tone === 'light' ? 'text-paper-ink' : 'text-bone'}`}>
         {title}
       </h2>
     </div>
@@ -72,7 +74,9 @@ export const BrowserFrame: React.FC<{ shots: Shot[]; title: string; accent?: str
   const [active, setActive] = useState(0);
   const shot = shots[active];
   const dark = tone === 'dark';
+  const parallax = useParallax<HTMLDivElement>(22);
   return (
+    <Tilt>
     <figure className={`shot group overflow-hidden rounded-2xl border shadow-[0_40px_80px_-30px_rgba(0,0,0,.7)] ${dark ? 'border-ink-line bg-ink-3' : 'border-paper-ink/15 bg-white'}`}>
       <div className={`flex items-center gap-3 border-b px-4 py-3 ${dark ? 'border-ink-line' : 'border-paper-ink/10'}`}>
         <div className="flex gap-1.5" aria-hidden="true">
@@ -87,6 +91,7 @@ export const BrowserFrame: React.FC<{ shots: Shot[]; title: string; accent?: str
         <span className="w-[46px]" aria-hidden="true" />
       </div>
       <div className="relative aspect-[16/10] overflow-hidden">
+        <div ref={parallax} className="absolute inset-0 will-change-transform">
         {shots.map((s, i) => (
           <img
             key={s.src}
@@ -99,6 +104,7 @@ export const BrowserFrame: React.FC<{ shots: Shot[]; title: string; accent?: str
             className={`absolute inset-0 h-full w-full object-cover object-top ${i === active ? 'opacity-100' : 'opacity-0'}`}
           />
         ))}
+        </div>
       </div>
       {shots.length > 1 && (
         <div role="tablist" aria-label={`${title} views`} className={`flex gap-1 border-t p-2 ${dark ? 'border-ink-line' : 'border-paper-ink/10'}`}>
@@ -117,6 +123,7 @@ export const BrowserFrame: React.FC<{ shots: Shot[]; title: string; accent?: str
         </div>
       )}
     </figure>
+    </Tilt>
   );
 };
 
