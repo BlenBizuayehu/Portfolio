@@ -1,3 +1,69 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    @apply bg-ink text-bone font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: #d6f26b; color: #0b0c0e; }
+  :focus-visible { outline: 2px solid #d6f26b; outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer components {
+  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.22em] text-bone-3; }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-ink-line px-3 py-1 font-mono text-[11px] text-bone-2;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition duration-300;
+  }
+  .btn-primary { @apply btn bg-signal text-ink hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(214,242,107,.6)]; }
+  .btn-ghost { @apply btn border border-ink-line text-bone hover:border-bone-3 hover:-translate-y-0.5; }
+  .btn-ink { @apply btn bg-paper-ink text-paper hover:-translate-y-0.5; }
+  .btn-outline-ink { @apply btn border border-paper-ink/25 text-paper-ink hover:border-paper-ink/60 hover:-translate-y-0.5; }
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size .35s ease;
+  }
+  .link-underline:hover { background-size: 100% 1px; }
+}
+
+/* Film grain over the whole page: depth without imagery. */
+.grain::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 60; opacity: .045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Scroll reveal (components/Reveal.tsx). */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Hero headline: words rise in one after another. */
+.rise > span { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.rise > span > span { display: inline-block; transform: translateY(110%); animation: rise 1s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes rise { to { transform: none; } }
+
+.fade-in { opacity: 0; animation: fadein 1s ease forwards; }
+@keyframes fadein { to { opacity: 1; } }
+
+/* Tech ticker under the hero. */
+.marquee { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Screenshots grow slightly on hover. */
+.shot img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1), opacity .5s ease; }
+.shot:hover img { transform: scale(1.02); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .fade-in, .rise > span > span { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .marquee { animation: none; }
+  .shot img { transition: none; }
+}

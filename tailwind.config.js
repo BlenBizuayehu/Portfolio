@@ -4,40 +4,17 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        background: '#111827',
-        'background-secondary': '#1F2937',
-        primary: '#3B82F6',
-        'text-primary': '#F3F4F6',
-        'text-secondary': '#9CA3AF',
+        ink: { DEFAULT: '#0b0c0e', 2: '#111317', 3: '#181b21', line: '#23262d' },
+        bone: { DEFAULT: '#ece8df', 2: '#b9b5ac', 3: '#8a8780' },
+        paper: { DEFAULT: '#f3f0e8', 2: '#e7e2d6', ink: '#16171a', mute: '#5d5a54' },
+        signal: '#d6f26b',
       },
-      animation: {
-        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-        'slide-in-left': 'slideInLeft 0.8s ease-out forwards',
-        blink: 'blink 1s step-end infinite',
-        'gentle-float': 'gentleFloat linear infinite',
-      },
-      keyframes: {
-        fadeInUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        slideInLeft: {
-          '0%': { opacity: '0', transform: 'translateX(-20px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
-        },
-        blink: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0' },
-        },
-        gentleFloat: {
-          '0%': { transform: 'translateY(20px) rotate(0deg)', opacity: '0' },
-          '50%': { opacity: '0.3' },
-          '100%': { transform: 'translateY(-100vh) translateX(50px) rotate(20deg)', opacity: '0' },
-        },
-      },
+      maxWidth: { page: '1240px' },
     },
   },
   plugins: [],
